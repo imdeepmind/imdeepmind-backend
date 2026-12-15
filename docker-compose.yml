@@ -7,6 +7,9 @@ x-api: &api
     NODE_ENV: production
     PORT: 3000
     HOST: 0.0.0.0
+    APP_BASE_URL: ${APP_BASE_URL:-http://localhost:3000}
+    CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://localhost:3000}
+    COOKIE_DOMAIN: ${COOKIE_DOMAIN:-}
     DATABASE_URL: postgresql://devuser:devpassword@db:5432/imdeepmind
     JWT_SECRET: ${JWT_SECRET:-dev-only-jwt-secret-change-me-in-production}
 

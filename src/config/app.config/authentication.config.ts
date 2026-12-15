@@ -1,29 +1,29 @@
-import type {AppConfigInput} from '@imdeepmind/ross';
+import type {AuthenticationConfig} from '@imdeepmind/ross';
 
-/** JWT authentication backed by the `users` model. */
-export const authenticationConfig: NonNullable<
-  AppConfigInput['authentication']
-> = {
+import {getAllowedOrigins} from './origins.ts';
+
+const cookieDomain = process.env.COOKIE_DOMAIN?.trim();
+const isHttps = process.env.APP_BASE_URL?.startsWith('https://') ?? false;
+
+/** Better Auth configuration using email/password and HttpOnly cookie sessions. */
+export const authenticationConfig: AuthenticationConfig = {
   enabled: true,
-  jwtSecret: 'env:JWT_SECRET',
-  tokenExpiration: '1d',
-  userModel: {
-    modelName: 'users',
-    idField: 'id',
-    providerField: 'provider',
-  },
-  providers: [
-    {
-      type: 'up-auth',
-      config: {
-        fields: {
-          usernameField: 'username',
-          passwordField: 'password',
-          // Registration starts unverified and login rejects unverified
-          // users until the emailed OTP is confirmed.
-          isVerifiedField: 'verified',
-        },
-      },
+  secret: 'env:JWT_SECRET',
+  trustedOrigins: getAllowedOrigins(),
+  delivery: 'cookie',
+  session: {
+    cookie: {
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: isHttps,
+      ...(cookieDomain ? {domain: cookieDomain} : {}),
     },
-  ],
+  },
+  providers: {
+    emailAndPassword: {
+      enabled: true,
+      // Registration sends a verification OTP and blocks login until confirmed.
+      requireEmailVerification: true,
+    },
+  },
 };

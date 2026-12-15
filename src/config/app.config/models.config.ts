@@ -5,46 +5,10 @@ type ModelsConfig = NonNullable<NonNullable<AppConfigInput['data']>['models']>;
 /**
  * Data models exposed by the API.
  *
- * The `users` model backs username/password authentication. It is the auth
- * user model, so its CRUD routes are disabled by default; users are managed
- * through the generated `/auth` routes instead.
+ * The `users` model is managed automatically by ROSS Better Auth (`id` is a
+ * string). All user-owned tables reference `users.id` via `user_id`.
  */
 export const models: ModelsConfig = {
-  users: {
-    // Adds `created_at` / `updated_at` columns maintained by the ORM.
-    timestamps: true,
-    fields: {
-      id: {
-        type: 'integer',
-        primaryKey: true,
-        autoIncrement: true,
-        apis: ['index', 'edit', 'delete'],
-      },
-      username: {
-        type: 'string',
-        nullable: false,
-        unique: true,
-        apis: ['search', 'edit'],
-      },
-      password: {
-        type: 'string',
-        nullable: false,
-        // Hashes are never returned by the API.
-        secret: true,
-        apis: ['edit'],
-      },
-      provider: {
-        type: 'string',
-        nullable: false,
-        default: 'up-auth',
-      },
-      verified: {
-        type: 'boolean',
-        nullable: false,
-        default: false,
-      },
-    },
-  },
   todo_folders: {
     timestamps: true,
     fields: {
@@ -56,7 +20,7 @@ export const models: ModelsConfig = {
         query: ['eq'],
       },
       user_id: {
-        type: 'integer',
+        type: 'string',
         nullable: false,
         apis: ['edit'],
         query: ['eq'],
@@ -102,7 +66,7 @@ export const models: ModelsConfig = {
         query: ['eq', 'sort'],
       },
       user_id: {
-        type: 'integer',
+        type: 'string',
         nullable: false,
         apis: ['edit'],
         query: ['eq'],
@@ -163,7 +127,7 @@ export const models: ModelsConfig = {
         query: ['eq'],
       },
       user_id: {
-        type: 'integer',
+        type: 'string',
         nullable: false,
         apis: ['edit'],
         query: ['eq'],
@@ -203,7 +167,7 @@ export const models: ModelsConfig = {
         query: ['eq'],
       },
       user_id: {
-        type: 'integer',
+        type: 'string',
         nullable: false,
         apis: ['edit'],
         query: ['eq'],

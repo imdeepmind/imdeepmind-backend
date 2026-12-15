@@ -1,5 +1,5 @@
 import type {AppConfigInput} from '@imdeepmind/ross';
-import {createServer, defineConfig} from '@imdeepmind/ross';
+import {createServer} from '@imdeepmind/ross';
 
 import type {ServerConfig} from './config/server.config.ts';
 
@@ -18,10 +18,7 @@ export async function startServer(
   config: AppConfigInput,
   serverConfig: ServerConfig,
 ): Promise<Server> {
-  // Apply defaults, environment overrides, and validation in one step.
-  const resolvedConfig = defineConfig(config);
-
-  const {app} = await createServer(resolvedConfig);
+  const {app} = await createServer(config);
 
   await app.listen({
     host: serverConfig.host,
