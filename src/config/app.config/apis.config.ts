@@ -136,4 +136,62 @@ export const apis: NonNullable<AppConfigInput['apis']> = {
       {type: 'query', name: 'user_id_eq', value: '[[userId]]'},
     ],
   },
+  'model.v1.home_lab_ping_urls.unknown.insert': {
+    serverSideParams: [{type: 'body', name: 'user_id', value: '[[userId]]'}],
+  },
+  'model.v1.home_lab_ping_urls.unknown.getAll': {
+    serverSideParams: [
+      {type: 'query', name: 'user_id_eq', value: '[[userId]]'},
+    ],
+  },
+  'model.v1.home_lab_ping_urls.name.search': {
+    serverSideParams: [
+      {type: 'query', name: 'user_id_eq', value: '[[userId]]'},
+    ],
+  },
+  'model.v1.home_lab_ping_urls.id.index': {
+    serverSideParams: [
+      {type: 'query', name: 'user_id_eq', value: '[[userId]]'},
+    ],
+  },
+  'model.v1.home_lab_ping_urls.id.edit': {
+    serverSideParams: [
+      {type: 'query', name: 'user_id_eq', value: '[[userId]]'},
+      {type: 'body', name: 'user_id', value: '[[userId]]'},
+    ],
+  },
+  'model.v1.home_lab_ping_urls.id.delete': {
+    serverSideParams: [
+      {type: 'query', name: 'user_id_eq', value: '[[userId]]'},
+    ],
+  },
+  'model.v1.home_lab_card_links.unknown.insert': {
+    serverSideParams: [{type: 'body', name: 'user_id', value: '[[userId]]'}],
+  },
+  'model.v1.home_lab_card_links.unknown.getAll': {
+    serverSideParams: [
+      {type: 'query', name: 'user_id_eq', value: '[[userId]]'},
+    ],
+  },
+  'model.v1.home_lab_card_links.name.search': {
+    serverSideParams: [
+      {type: 'query', name: 'user_id_eq', value: '[[userId]]'},
+    ],
+  },
+  'model.v1.home_lab_card_links.id.index': {
+    serverSideParams: [
+      {type: 'query', name: 'user_id_eq', value: '[[userId]]'},
+    ],
+  },
+  'model.v1.home_lab_card_links.id.edit': {
+    serverSideParams: [
+      {type: 'query', name: 'user_id_eq', value: '[[userId]]'},
+      {type: 'body', name: 'user_id', value: '[[userId]]'},
+    ],
+  },
+  'model.v1.home_lab_card_links.id.delete': {
+    serverSideParams: [
+      {type: 'query', name: 'user_id_eq', value: '[[userId]]'},
+    ],
+  },
 };

@@ -212,4 +212,113 @@ export const models: ModelsConfig = {
       },
     },
   },
+  home_lab_ping_urls: {
+    timestamps: true,
+    fields: {
+      id: {
+        type: 'integer',
+        primaryKey: true,
+        autoIncrement: true,
+        apis: ['edit', 'delete'],
+        query: ['eq', 'sort'],
+      },
+      user_id: {
+        type: 'string',
+        nullable: false,
+        query: ['eq'],
+      },
+      name: {
+        type: 'string',
+        nullable: false,
+        apis: ['search'],
+        query: ['eq', 'sort'],
+      },
+      url: {
+        type: 'string',
+        nullable: false,
+      },
+      sort_order: {
+        type: 'integer',
+        nullable: false,
+        default: 0,
+        query: ['eq', 'sort'],
+      },
+    },
+    indexes: {
+      idx_home_lab_ping_urls_user_sort: {
+        fields: ['user_id', 'sort_order'],
+      },
+    },
+    relations: {
+      user: {
+        type: 'belongsTo',
+        model: 'users',
+        localField: 'user_id',
+        foreignField: 'id',
+        onDelete: 'cascade',
+        onUpdate: 'cascade',
+      },
+    },
+  },
+  home_lab_card_links: {
+    timestamps: true,
+    fields: {
+      id: {
+        type: 'integer',
+        primaryKey: true,
+        autoIncrement: true,
+        apis: ['edit', 'delete'],
+        query: ['eq', 'sort'],
+      },
+      user_id: {
+        type: 'string',
+        nullable: false,
+        query: ['eq'],
+      },
+      name: {
+        type: 'string',
+        nullable: false,
+        apis: ['search'],
+        query: ['eq', 'sort'],
+      },
+      url: {
+        type: 'string',
+        nullable: false,
+      },
+      description: {
+        type: 'string',
+        nullable: false,
+        default: '',
+      },
+      icon_bg: {
+        type: 'string',
+        nullable: true,
+      },
+      icon_text: {
+        type: 'string',
+        nullable: true,
+      },
+      sort_order: {
+        type: 'integer',
+        nullable: false,
+        default: 0,
+        query: ['eq', 'sort'],
+      },
+    },
+    indexes: {
+      idx_home_lab_card_links_user_sort: {
+        fields: ['user_id', 'sort_order'],
+      },
+    },
+    relations: {
+      user: {
+        type: 'belongsTo',
+        model: 'users',
+        localField: 'user_id',
+        foreignField: 'id',
+        onDelete: 'cascade',
+        onUpdate: 'cascade',
+      },
+    },
+  },
 };
