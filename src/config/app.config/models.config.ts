@@ -16,13 +16,12 @@ export const models: ModelsConfig = {
         type: 'integer',
         primaryKey: true,
         autoIncrement: true,
-        apis: ['delete'],
+        apis: ['edit', 'delete'],
         query: ['eq'],
       },
       user_id: {
         type: 'string',
         nullable: false,
-        apis: ['edit'],
         query: ['eq'],
       },
       name: {
@@ -62,13 +61,12 @@ export const models: ModelsConfig = {
         type: 'integer',
         primaryKey: true,
         autoIncrement: true,
-        apis: ['delete'],
+        apis: ['edit', 'delete'],
         query: ['eq', 'sort'],
       },
       user_id: {
         type: 'string',
         nullable: false,
-        apis: ['edit'],
         query: ['eq'],
       },
       folder_id: {
@@ -123,13 +121,12 @@ export const models: ModelsConfig = {
         type: 'integer',
         primaryKey: true,
         autoIncrement: true,
-        apis: ['delete'],
+        apis: ['edit', 'delete'],
         query: ['eq'],
       },
       user_id: {
         type: 'string',
         nullable: false,
-        apis: ['edit'],
         query: ['eq'],
       },
       name: {
@@ -163,13 +160,12 @@ export const models: ModelsConfig = {
         type: 'integer',
         primaryKey: true,
         autoIncrement: true,
-        apis: ['delete'],
+        apis: ['edit', 'delete'],
         query: ['eq'],
       },
       user_id: {
         type: 'string',
         nullable: false,
-        apis: ['edit'],
         query: ['eq'],
       },
       todo_id: {

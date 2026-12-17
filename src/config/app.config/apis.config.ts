@@ -3,8 +3,8 @@ import type {AppConfigInput} from '@imdeepmind/ross';
 /**
  * Per-route policy.
  *
- * Generated routes write and read the owner from `[[userId]]`; clients never
- * send `user_id`. The unscoped primary-key lookup routes are disabled.
+ * Generated routes write and scope the owner from `[[userId]]` via body/query
+ * SSP; clients never send `user_id`.
  */
 export const apis: NonNullable<AppConfigInput['apis']> = {
   'model.v1.todo_folders.unknown.insert': {
@@ -54,17 +54,61 @@ export const apis: NonNullable<AppConfigInput['apis']> = {
       {type: 'query', name: 'user_id_eq', value: '[[userId]]'},
     ],
   },
-  'model.v1.todo_folders.user_id.edit': {
-    serverSideParams: [{type: 'path', name: 'user_id', value: '[[userId]]'}],
+  'model.v1.todo_folders.id.index': {
+    serverSideParams: [
+      {type: 'query', name: 'user_id_eq', value: '[[userId]]'},
+    ],
   },
-  'model.v1.todo_todos.user_id.edit': {
-    serverSideParams: [{type: 'path', name: 'user_id', value: '[[userId]]'}],
+  'model.v1.todo_todos.id.index': {
+    serverSideParams: [
+      {type: 'query', name: 'user_id_eq', value: '[[userId]]'},
+    ],
   },
-  'model.v1.todo_tags.user_id.edit': {
-    serverSideParams: [{type: 'path', name: 'user_id', value: '[[userId]]'}],
+  'model.v1.todo_tags.id.index': {
+    serverSideParams: [
+      {type: 'query', name: 'user_id_eq', value: '[[userId]]'},
+    ],
   },
-  'model.v1.todo_todo_tags.user_id.edit': {
-    serverSideParams: [{type: 'path', name: 'user_id', value: '[[userId]]'}],
+  'model.v1.todo_todo_tags.id.index': {
+    serverSideParams: [
+      {type: 'query', name: 'user_id_eq', value: '[[userId]]'},
+    ],
+  },
+  'model.v1.todo_folders.id.edit': {
+    serverSideParams: [
+      {type: 'query', name: 'user_id_eq', value: '[[userId]]'},
+      {type: 'body', name: 'user_id', value: '[[userId]]'},
+    ],
+  },
+  'model.v1.todo_folders.name.edit': {
+    serverSideParams: [
+      {type: 'query', name: 'user_id_eq', value: '[[userId]]'},
+      {type: 'body', name: 'user_id', value: '[[userId]]'},
+    ],
+  },
+  'model.v1.todo_todos.id.edit': {
+    serverSideParams: [
+      {type: 'query', name: 'user_id_eq', value: '[[userId]]'},
+      {type: 'body', name: 'user_id', value: '[[userId]]'},
+    ],
+  },
+  'model.v1.todo_tags.id.edit': {
+    serverSideParams: [
+      {type: 'query', name: 'user_id_eq', value: '[[userId]]'},
+      {type: 'body', name: 'user_id', value: '[[userId]]'},
+    ],
+  },
+  'model.v1.todo_tags.name.edit': {
+    serverSideParams: [
+      {type: 'query', name: 'user_id_eq', value: '[[userId]]'},
+      {type: 'body', name: 'user_id', value: '[[userId]]'},
+    ],
+  },
+  'model.v1.todo_todo_tags.id.edit': {
+    serverSideParams: [
+      {type: 'query', name: 'user_id_eq', value: '[[userId]]'},
+      {type: 'body', name: 'user_id', value: '[[userId]]'},
+    ],
   },
   'model.v1.todo_todos.id.delete': {
     serverSideParams: [
@@ -92,8 +136,4 @@ export const apis: NonNullable<AppConfigInput['apis']> = {
       {type: 'query', name: 'user_id_eq', value: '[[userId]]'},
     ],
   },
-  'model.v1.todo_folders.id.index': {enabled: false},
-  'model.v1.todo_todos.id.index': {enabled: false},
-  'model.v1.todo_tags.id.index': {enabled: false},
-  'model.v1.todo_todo_tags.id.index': {enabled: false},
 };

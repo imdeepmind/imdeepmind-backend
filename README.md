@@ -70,16 +70,18 @@ The TODO app's storage is backed by four tables: `todo_folders`, `todo_todos`,
 owner is injected server-side with `[[userId]]`, so clients never send
 `user_id`.
 
-| Method   | Path                                             | Description                            |
-| -------- | ------------------------------------------------ | -------------------------------------- |
-| `POST`   | `/api/v1/todo_folders/`                          | Create a folder                        |
-| `GET`    | `/api/v1/todo_folders/`                          | List the current user's folders        |
-| `POST`   | `/api/v1/todo_todos/`                            | Create a task                          |
-| `GET`    | `/api/v1/todo_todos/`                            | List tasks (`folder_id_eq`, `orderBy`) |
-| `PATCH`  | `/api/v1/todo_todos/user_id/:user_id?id_eq=<id>` | Update or toggle a task                |
-| `DELETE` | `/api/v1/todo_todos/id/:id`                      | Delete a task                          |
-| `DELETE` | `/api/v1/todo_todos/folder_id/:folder_id`        | Clear all tasks in a folder            |
-| `DELETE` | `/api/v1/todo_folders/id/:id`                    | Delete a non-default folder            |
+| Method   | Path                                      | Description                            |
+| -------- | ----------------------------------------- | -------------------------------------- |
+| `POST`   | `/api/v1/todo_folders/`                   | Create a folder                        |
+| `GET`    | `/api/v1/todo_folders/`                   | List the current user's folders        |
+| `GET`    | `/api/v1/todo_folders/id/:id`             | Read a folder owned by the user        |
+| `POST`   | `/api/v1/todo_todos/`                     | Create a task                          |
+| `GET`    | `/api/v1/todo_todos/`                     | List tasks (`folder_id_eq`, `orderBy`) |
+| `GET`    | `/api/v1/todo_todos/id/:id`               | Read a task owned by the user          |
+| `PATCH`  | `/api/v1/todo_todos/id/:id`               | Update or toggle a task                |
+| `DELETE` | `/api/v1/todo_todos/id/:id`               | Delete a task                          |
+| `DELETE` | `/api/v1/todo_todos/folder_id/:folder_id` | Clear all tasks in a folder            |
+| `DELETE` | `/api/v1/todo_folders/id/:id`             | Delete a non-default folder            |
 
 Notes:
 
@@ -87,8 +89,7 @@ Notes:
   folder list is empty.
 - `POST` responses return the submitted fields but not the generated `id`; read
   the id from the following `GET`.
-- `PATCH` targets the `user_id` path segment so the ownership filter applies;
-  the segment is overwritten by `[[userId]]`, so its value does not matter.
+- `GET`, `PATCH`, and `DELETE` routes scope rows by `[[userId]]` via query SSP.
 - Deletes return `204` even when no row matched, preventing cross-user
   existence leaks. Move a folder's tasks to `Inbox` before deleting the folder.
 
